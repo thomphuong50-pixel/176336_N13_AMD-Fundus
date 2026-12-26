@@ -42,8 +42,8 @@ KT2 của nhóm không theo mẫu A1–C3 của đề: không có bảng gap (A3
 | 5 | ResNet50 → ResNet-18; đề xuất thêm CBAM và Focal Loss | KT2 mục 3 | Quay lại baseline của M1, cũng là baseline hồ sơ đề tài yêu cầu (`rubric/topics/amd.json`) | `NB` ô 13 (mục 5 của notebook) |
 | 6 | Cross-entropy có trọng số lớp → lấy mẫu có trọng số; Adam → AdamW | KT2 mục 3 | Cân bằng lớp ngay khi lấy batch; dùng cả hai cách sẽ bù mất cân bằng hai lần | `NB:867`; có từ bản notebook `d7a2445` |
 | 7 | Không dùng cắt viền đen, CLAHE, ROI hoàng điểm. Sơ đồ quy trình ở báo cáo v3 (mục 4.1) vẫn vẽ bước ROI, trong khi thí nghiệm dùng toàn ảnh | KT2 mục 3 | Giữ pipeline đơn giản; sơ đồ cần sửa trước Final | `NB:841-848`; báo cáo v3, mục 4.3 |
-| 8 | Bỏ bộ 558 ảnh cân bằng 1:1 của báo cáo v2, dùng 3.139 ảnh | Báo cáo v2, Bảng 3.2 | Cân bằng cả tập test làm sai lệch đánh giá (xem D5) | commit `3ccbcfc`, `b1079dd` |
-| 9 | **Đính chính:** kết quả baseline trong báo cáo v2 (85 ảnh, Sensitivity 0,875, ROC-AUC 0,917, "chạy ngày 24/10/2026") không có notebook có output, log hay CSV trong repo, nên coi như không truy được và đã bỏ. Bảng 7.3 của v2 là số **dự kiến**, cũng đã bỏ | Báo cáo v2, Bảng 6.2, 7.3, 7.4 | Quy tắc "số không truy được coi như không có" | Notebook tại `1f5f8f6` không có output; thay bằng `results/` ở `b1079dd` |
+| 8 | Bỏ bộ 558 ảnh cân bằng 1:1 của báo cáo v2, dùng 3.139 ảnh | Báo cáo v2, Bảng 3.2 | Cân bằng cả tập test làm sai lệch đánh giá (xem D5) | commit `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) |
+| 9 | **Đính chính:** kết quả baseline trong báo cáo v2 (85 ảnh, Sensitivity 0,875, ROC-AUC 0,917, "chạy ngày 24/10/2026") không có notebook có output, log hay CSV trong repo, nên coi như không truy được và đã bỏ. Bảng 7.3 của v2 là số **dự kiến**, cũng đã bỏ | Báo cáo v2, Bảng 6.2, 7.3, 7.4 | Quy tắc "số không truy được coi như không có" | Notebook tại `1f5f8f6` không có output; thay bằng `results/` ở [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) |
 | 10 | KT2 (09/11) ghi "chưa chạy thực nghiệm", còn phụ lục báo cáo v2 ghi đã chạy ngày 24/10. Hai câu mâu thuẫn | KT2 dòng 54-55 | ⏳ **CHỜ SV** giải thích | `kiem_tra_lan_2.md:54-55` |
 | 11 | Tài liệu [1] của v2 không tìm thấy, thay bằng Yoo và cs. 2019; sửa mô tả bài Fathee (ảnh chụp mạch huỳnh quang) | Báo cáo v2, Bảng 2.1 | Kiểm tra lại trích dẫn | `docs/xac_minh_trich_dan.md`, commit `3ccbcfc`, `bffde7e` |
 | 12 | Thay đổi so với KT1 | KT1 | ⏳ **CHỜ KT1** | — |
@@ -139,9 +139,17 @@ Mọi bước đều do 20233811 phụ trách; phần AI hỗ trợ ghi ở mụ
 
 ### B1. Review tự động
 
-- SHA được review: lần 1 `62e004f4681952b675af05a27dac6ce18b761596`; lần 2 `6b831e28e6bac15f16261691bfa9dfbd581bf990` · Ngày chạy: 26/12/2026
+- Ngày chạy: 26/12/2026. SHA được review:
+
+  | Lần | SHA | ✅ | ⚠️ | ❌ | Thay đổi trước lần này |
+  |---|---|---|---|---|---|
+  | 1 | `62e004f4681952b675af05a27dac6ce18b761596` | 39 | 3 | 0 | Bản nộp của PR #41 |
+  | 2 | `6b831e28e6bac15f16261691bfa9dfbd581bf990` | 39 | 3 | 0 | Thêm DOI còn thiếu |
+  | 3 | `c9dd20112c617bde719ef9ed3540a36ee29b3e53` | 40 | 2 | 1 | Thêm bản nháp bài này; phát sinh một ❌ giả |
+  | 4 | Commit ngay sau lần 3 | 40 | 3 | 0 | Sửa cách viết gây ❌ giả |
+
 - Lệnh: `python scripts/validate_submission.py submissions/amd_nhom13` → `[PASSED]`; `python scripts/review_project.py submissions/amd_nhom13 --milestone final --online`
-- Kết quả cả hai lần: 39 ✅, 3 ⚠️, 0 ❌, 5 👤, 6 ➖
+- Bảng dưới là dự báo theo tiêu chí; các mốc M1–M4 không đổi màu qua bốn lần chạy.
 
 | Mốc | Tiêu chí | Dự báo | Ghi chú |
 |---|---|---|---|
@@ -164,6 +172,7 @@ Mọi bước đều do 20233811 phụ trách; phần AI hỗ trợ ghi ở mụ
 | FINAL | Bài báo IEEE · Tái lập · Slide | 🟢 🟢 🟢 | |
 | FINAL | Vấn đáp | 👤 | GV đánh giá |
 | Liêm chính | Trích dẫn truy vết được | ⚠️ | `I.CITATION_INTEGRITY` |
+| Liêm chính | Số liệu truy vết được tới output | ✅ | Tìm thấy 66/77 số trong bảng; các số còn lại là số của báo cáo v2 hoặc của bài báo khác |
 
 ### B2. Xử lý phát hiện
 
@@ -171,9 +180,10 @@ Người xử lý mọi mục: 20233811, có Claude hỗ trợ.
 
 | Mã check | Mức | file:dòng | Lỗi thật / dương tính giả | Hành động | Kết quả review lại |
 |---|---|---|---|---|---|
-| `M1.GIT` | ⚠️ | Lịch sử git | **Lỗi thật.** Chỉ có `gd5-proposed-model`; không có Issue tuần | Tạo thêm `gd6-evaluation-xai` là nhánh nộp bài này. Không tạo lùi gd1–gd4 vì sẽ là lịch sử giả | Vẫn ⚠️; lần 2 chạy trước khi đẩy gd6 lên |
+| `M1.GIT` | ⚠️ | Lịch sử git | **Lỗi thật.** Chỉ có `gd5-proposed-model`; không có Issue tuần | Tạo thêm `gd6-evaluation-xai` là nhánh nộp bài này. Không tạo lùi gd1–gd4 vì sẽ là lịch sử giả | Vẫn ⚠️: còn thiếu gd1–gd4, gd7 và Issue tuần |
 | `M3.TRACKING` | ⚠️ | Ô 16, dòng 20-21 | **Lỗi thật ở mức nhẹ.** Có `training_history.csv` (116 epoch của 12 lần chạy) và đường huấn luyện, chưa có dashboard công khai | Giải trình; nếu phải huấn luyện lại cho Final thì thêm TensorBoard | Vẫn ⚠️ |
 | `I.CITATION_INTEGRITY` | ⚠️ | `references.bib:225` | **Một nửa thật:** `li2021odir` thiếu DOI. **Một nửa giả:** "DOI không xác minh được" do máy chạy bị chặn `api.crossref.org` (HTTP 403), không phải DOI sai | Thêm DOI `10.1007/978-3-030-71058-3_11` ở `6b831e2` | Hết lỗi thiếu DOI (23/23). Phần Crossref: ⏳ **CHỜ COLAB** |
+| `I.CITATION_INTEGRITY` (lần 3) | ❌ | `kiem_tra_lan_3.md` tại `c9dd201` | **Dương tính giả.** Công cụ coi chuỗi trong dấu nháy ngược có dạng chữ + 4 số + chữ là mã trích dẫn (`scripts/review_project.py:299`), nên nhận nhầm SHA b1079dd | Viết SHA này thành liên kết | Hết ❌ |
 
 **Các mục ✅ mà nhóm cho là công cụ kết luận sai theo hướng có lợi cho nhóm:**
 
@@ -194,8 +204,8 @@ Review thật duy nhất là của giảng viên ở PR nộp bài. PR này nằ
 |---|---|---|---|---|---|
 | [#41](https://github.com/fossbk-spec/hmyt-project/pull/41) | 20233811 | Giảng viên | (1) Khôi phục thư mục ví dụ đã xóa nhầm | `2a2d465` | Kiểm tra `git status` trước khi commit |
 | #41 | 20233811 | Giảng viên | (2) README là của đề tài khác; (3) `submission.json` và thân PR sai thông tin | `3ccbcfc` | Đọc lại file mẫu sau khi chép |
-| #41 | 20233811 | Giảng viên | (4) Notebook chưa chạy | `b1079dd` | Chỉ báo cáo số có output |
-| #41 | 20233811 | Giảng viên | (5) Thiếu tài liệu, PR-AUC, khoảng tin cậy 95% | `3ccbcfc`, `b1079dd` | Đối chiếu rubric trước khi nộp |
+| #41 | 20233811 | Giảng viên | (4) Notebook chưa chạy | [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) | Chỉ báo cáo số có output |
+| #41 | 20233811 | Giảng viên | (5) Thiếu tài liệu, PR-AUC, khoảng tin cậy 95% | `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) | Đối chiếu rubric trước khi nộp |
 
 ### B4. Biomedical Reproducibility Checklist
 
@@ -242,7 +252,7 @@ KT2 không có timeline, người phụ trách hay ngày dự kiến, nên **kh�
 |---|---|---|---|---|---|
 | Kế hoạch đề tài | M1 | Tuần 1–2 | 20/10/2026 | `87a9699`, PR #7 | Không tính được: kế hoạch không ghi ngày |
 | Xin quyền và tải dữ liệu | M1 | M1 mục 5; tuần 3 | Bỏ AREDS; ODIR-5K tải lại 24/12/2026 | `run_config.json` | Đổi dữ liệu |
-| Phân tích dữ liệu, chia tập theo bệnh nhân | M2 | M1 mục 5; tuần 4 | 24/12/2026 | `split_summary.csv`, `b1079dd` | Bản đầu ở báo cáo v2 (19/12) không còn output |
+| Phân tích dữ liệu, chia tập theo bệnh nhân | M2 | M1 mục 5; tuần 4 | 24/12/2026 | `split_summary.csv`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) | Bản đầu ở báo cáo v2 (19/12) không còn output |
 | Tiền xử lý, tăng cường dữ liệu | M2 | Tuần 5–6 | 24/12/2026 | `NB:841-848` | Mã có từ 19/12 (`d7a2445`), chạy thật 24/12 |
 | Baseline ResNet-18 | M2 | M1 mục 5; tuần 7–9 | 24/12/2026 | `test_metrics_all_seeds.csv` | Trễ: tới 19/12 notebook vẫn chưa có output |
 | Mô hình đề xuất, ablation | M3 | Tuần 10–11 | 24/12/2026 | `ablation_mean_std.csv` | Trễ cùng lý do |
@@ -279,7 +289,7 @@ KT2 không có timeline, người phụ trách hay ngày dự kiến, nên **kh�
 | Vai trò CRediT | MSSV/alias | Sản phẩm chính | Bằng chứng | Khác KT1? |
 |---|---|---|---|---|
 | Conceptualization, Methodology | 20233811 | Chọn đề tài, thiết kế ResNet-18 + CBAM + Focal Loss, chia theo bệnh nhân | `87a9699`; notebook bản đầu ở `d7a2445` | ⏳ **CHỜ KT1** |
-| Software, Investigation | 20233811; Claude viết lại notebook | Notebook, lần chạy Colab 24/12 | `3ccbcfc`, `b1079dd`, `run_config.json` | ⏳ |
+| Software, Investigation | 20233811; Claude viết lại notebook | Notebook, lần chạy Colab 24/12 | `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1), `run_config.json` | ⏳ |
 | Data curation, Validation | 20233811; Claude viết script | Phân tập, datasheet, kiểm tra tái lập | `split_assignments.csv`, `docs/datasheet_odir5k.md`, `6b831e2` | ⏳ |
 | Writing, Visualization | 20233811; Claude viết và cập nhật bản v3 | Báo cáo, slide | `d7a2445` (bản v2), `a890229` (bản v3) | ⏳ |
 
@@ -298,7 +308,7 @@ Nhóm một người nên không có chuyển vai trò giữa các thành viên.
 | Ngày | Quyết định | Phương án đã cân nhắc | Lý do chọn | Bằng chứng |
 |---|---|---|---|---|
 | Muộn nhất 19/12/2026 | Dùng ODIR-5K, 2 lớp | AREDS hoặc iChallenge-AMD với 3–4 giai đoạn | ODIR-5K tải được ngay, có mã bệnh nhân; không có nhãn giai đoạn | `d7a2445`; M1 mục 3 |
-| 19/12/2026 (mã), 24/12/2026 (kết quả) | Giữ phân bố lớp thật ở validation và test | Giảm mẫu Normal về 1:1 như kết quả trong báo cáo v2 | Cân bằng tập test làm Accuracy và Precision không phản ánh thực tế | `d7a2445` (notebook), `b1079dd`; báo cáo v3 mục 3.3 |
+| 19/12/2026 (mã), 24/12/2026 (kết quả) | Giữ phân bố lớp thật ở validation và test | Giảm mẫu Normal về 1:1 như kết quả trong báo cáo v2 | Cân bằng tập test làm Accuracy và Precision không phản ánh thực tế | `d7a2445` (notebook), [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1); báo cáo v3 mục 3.3 |
 | 24/12/2026 | Bỏ trọng số α của Focal Loss | α theo tần suất lớp (bản notebook 19/12) | Tập train đã cân bằng bằng lấy mẫu; thêm α là bù hai lần | `3ccbcfc`, notebook mục 5 |
 | 24/12/2026 | Bootstrap theo bệnh nhân, ablation 3 seed | Một seed, không có CI (báo cáo v2) | Hai mắt của một người không độc lập; cần biết dao động | `NB:1594` |
 
@@ -411,7 +421,7 @@ flowchart TD
 - **Lỗi:** giảm mẫu lớp Normal về 1:1 **trước khi** chia tập, nên cả tập validation và test cũng bị cân bằng nhân tạo (test có 56,5% AMD).
 - **Phát hiện ở đâu, khi nào:** báo cáo v2 (19/12/2026, mục 6.6) nêu đây là hạn chế nhưng vẫn dùng kết quả đó. Notebook cùng ngày (`d7a2445`) đã giữ toàn bộ ảnh Normal nhưng chưa được chạy. Tới 24/12/2026, sau nhận xét của giảng viên, mới có kết quả thay thế.
 - **Gốc ở giai đoạn:** 3 (xử lý và làm sạch). Hậu quả hiện ra ở giai đoạn 5 (phân tích).
-- **Chi phí sửa:** 2 commit (`3ccbcfc`, `b1079dd`), cách nhau 73 phút, trong đó huấn luyện lại 12 mô hình mất 20,5 phút; không có nhật ký giờ công. Toàn bộ số liệu ở Chương 3, 6, 7 của báo cáo và các slide kết quả phải thay. Baseline: Accuracy 0,824 → 0,955 nhưng Sensitivity 0,875 → 0,484. Hai lần chạy khác nhiều yếu tố nên không quy hết chênh lệch cho riêng lỗi này.
+- **Chi phí sửa:** 2 commit (`3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1)), cách nhau 73 phút, trong đó huấn luyện lại 12 mô hình mất 20,5 phút; không có nhật ký giờ công. Toàn bộ số liệu ở Chương 3, 6, 7 của báo cáo và các slide kết quả phải thay. Baseline: Accuracy 0,824 → 0,955 nhưng Sensitivity 0,875 → 0,484. Hai lần chạy khác nhiều yếu tố nên không quy hết chênh lệch cho riêng lỗi này.
 - **Mục DMP lẽ ra đã chặn:** thành tố 1 (phải ghi số mẫu của từng bước) và thành tố 6 (kiểm tra tỉ lệ lớp của test trước khi huấn luyện).
 - **Lỗi thượng nguồn thứ hai, chưa sửa:** bản dữ liệu chỉ giữ một nhãn mỗi mắt, phát hiện ngày 26/12/2026 khi làm bài này. Gốc ở giai đoạn 3 nhưng do bên phân phối lại gây ra. Muốn sửa phải quay về file chú thích gốc có từ khóa chẩn đoán rồi chạy lại toàn bộ.
 
