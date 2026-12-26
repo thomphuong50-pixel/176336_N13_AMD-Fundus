@@ -1,0 +1,155 @@
+{
+  "dmp": {
+    "title": "Kế hoạch quản lý dữ liệu: phân loại AMD qua ảnh đáy mắt (ET4248, nhom13)",
+    "description": "Bản máy đọc của mục D2 trong kiem_tra_lan_3.md.",
+    "language": "vie",
+    "created": "2026-12-26T11:30:00+07:00",
+    "modified": "2026-12-26T11:30:00+07:00",
+    "dmp_id": {
+      "identifier": "https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/blob/gd6-evaluation-xai/submissions/amd_nhom13/report/bai_kiem_tra/dmp.json",
+      "type": "url"
+    },
+    "contact": {
+      "name": "MSSV 20233811",
+      "mbox": "thomphuong50-pixel@users.noreply.github.com",
+      "contact_id": {
+        "identifier": "https://github.com/thomphuong50-pixel",
+        "type": "url"
+      }
+    },
+    "contributor": [
+      {
+        "name": "MSSV 20233811",
+        "contributor_id": {
+          "identifier": "https://github.com/thomphuong50-pixel",
+          "type": "url"
+        },
+        "role": [
+          "DataManager",
+          "ProjectLeader"
+        ]
+      }
+    ],
+    "ethical_issues_exist": "yes",
+    "ethical_issues_description": "Ảnh đáy mắt của người thật, đã loại thông tin định danh theo trang chính thức. Mạng mạch võng mạc là đặc trưng sinh trắc nên vẫn còn rủi ro tái định danh. Không thu thập dữ liệu mới.",
+    "project": [
+      {
+        "title": "Phân loại thoái hóa hoàng điểm tuổi già (AMD) qua ảnh đáy mắt",
+        "description": "Phân loại nhị phân AMD/Normal trên ODIR-5K: ResNet-18 và ResNet-18 + CBAM + Focal Loss.",
+        "start": "2026-10-20"
+      }
+    ],
+    "dataset": [
+      {
+        "title": "ODIR-5K, bản bumbledeep/odir trên Hugging Face (dữ liệu thô, tái sử dụng)",
+        "dataset_id": {
+          "identifier": "https://huggingface.co/datasets/bumbledeep/odir",
+          "type": "url"
+        },
+        "description": "6.392 ảnh đáy mắt kèm patient_id, age, sex, label, label_code. Mỗi mắt chỉ có một nhãn. Đề tài dùng 3.139 ảnh AMD/Normal của 1.985 bệnh nhân.",
+        "type": "image",
+        "is_reused": true,
+        "personal_data": "yes",
+        "sensitive_data": "yes",
+        "rights": "Giấy phép chưa rõ: trang chính thức https://github.com/nkicsl/OIA-ODIR không nêu. Nhóm không phân phối lại bộ ảnh.",
+        "data_quality_assurance": [
+          "Lọc nhãn, chỉ nhận AMD hoặc Normal ghi rõ",
+          "Dừng chương trình nếu thiếu patient_id",
+          "src/kiem_tra_du_lieu.py: phiên bản, checksum, giá trị thiếu, EXIF, ảnh trùng (chưa chạy)"
+        ],
+        "preservation_statement": "Không sao chép vào repo. Nguồn gốc do Hugging Face lưu; bản tải tạm trong Colab bị xóa khi phiên đóng.",
+        "security_and_privacy": [
+          {
+            "title": "Không phân phối lại",
+            "description": "Không commit bộ ảnh; chỉ có một số ảnh minh họa trong notebook và results/."
+          },
+          {
+            "title": "Rủi ro tái định danh",
+            "description": "Mạch võng mạc, chữ in trên ảnh, EXIF, ghép tuổi và giới với patient_id."
+          }
+        ],
+        "metadata": [
+          {
+            "language": "vie",
+            "description": "docs/datasheet_odir5k.md; không có thẻ DICOM",
+            "metadata_standard_id": {
+              "identifier": "https://arxiv.org/abs/1803.09010",
+              "type": "url"
+            }
+          }
+        ],
+        "distribution": [
+          {
+            "title": "File Parquet trên Hugging Face",
+            "data_access": "open",
+            "access_url": "https://huggingface.co/datasets/bumbledeep/odir",
+            "format": [
+              "application/vnd.apache.parquet"
+            ],
+            "byte_size": 397000000,
+            "description": "byte_size là số làm tròn theo thanh tải của notebook (397 MB)",
+            "host": {
+              "title": "Hugging Face",
+              "url": "https://huggingface.co",
+              "support_versioning": "yes"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Kết quả thực nghiệm và danh sách phân tập (dữ liệu dẫn xuất)",
+        "dataset_id": {
+          "identifier": "https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/tree/gd6-evaluation-xai/submissions/amd_nhom13/results",
+          "type": "url"
+        },
+        "description": "Danh sách phân tập 3.139 dòng, xác suất 465 ảnh test × 12 mô hình, độ đo, lịch sử huấn luyện, hình. Khoảng 4,6 MB.",
+        "type": "tabular",
+        "is_reused": false,
+        "personal_data": "yes",
+        "sensitive_data": "yes",
+        "issued": "2026-12-24",
+        "rights": "Repo chưa ghi giấy phép cho phần kết quả của nhóm.",
+        "data_quality_assurance": [
+          "results/SHA256SUMS",
+          "src/so_sanh_tai_lap.py: 16/16 mục đạt ngày 26/12/2026"
+        ],
+        "preservation_statement": "Lưu trên GitHub công khai, định danh bằng commit SHA; dự kiến tạo Release khi nộp Final.",
+        "security_and_privacy": [
+          {
+            "title": "Mã bệnh nhân",
+            "description": "Chỉ có patient_id của bộ công khai và nhãn; không có tuổi, giới."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Thư mục results/ trên GitHub",
+            "data_access": "open",
+            "access_url": "https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/tree/gd6-evaluation-xai/submissions/amd_nhom13/results",
+            "format": [
+              "text/csv",
+              "application/json",
+              "image/png"
+            ],
+            "host": {
+              "title": "GitHub",
+              "url": "https://github.com",
+              "support_versioning": "yes"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Trọng số mô hình seed 42 (4 file .pt)",
+        "dataset_id": {
+          "identifier": "trong-so-seed42",
+          "type": "other"
+        },
+        "description": "Chỉ tồn tại trong phiên Colab ngày 24/12/2026, không còn giữ. Lần huấn luyện tới sẽ lưu lên Google Drive của nhóm kèm SHA-256.",
+        "type": "model",
+        "is_reused": false,
+        "personal_data": "no",
+        "sensitive_data": "no"
+      }
+    ]
+  }
+}

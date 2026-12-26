@@ -8,7 +8,7 @@ Theo khai báo của sinh viên: dùng để hướng dẫn cách chạy mô hì
 
 *Nhóm bổ sung nếu còn lưu: phiên bản, thời gian dùng và các prompt quan trọng.*
 
-## 2. Claude (Anthropic) – ngày 24/12/2026
+## 2. Claude (Anthropic) – ngày 24 và 26/12/2026
 
 Theo sinh viên, giảng viên đã đồng ý cho dùng Claude để sửa thư mục bài nộp của nhóm.
 
@@ -23,9 +23,22 @@ Theo sinh viên, giảng viên đã đồng ý cho dùng Claude để sửa thư
 | Khảo sát y văn: Bảng 2.1 của báo cáo, `report/ma_tran_y_van.md`, slide 3 và 4 | Tìm kiếm, tóm tắt 14 công trình từ trang bài báo hoặc phần tóm tắt, viết khoảng trống nghiên cứu. Nhóm cần tự đọc các bài trước khi bảo vệ |
 | `references.bib`, `docs/xac_minh_trich_dan.md` | Tìm và đối chiếu DOI; thay tài liệu [1] |
 | `docs/datasheet_odir5k.md`, `docs/phu_luc_tripod_probast.md` | Soạn mới |
-| `report/kiem_tra_lan_2.md` | Chỉ chép nguyên bản từ nhánh `gd5-proposed-model` (commit `97efd9b`), không sửa nội dung |
+| `report/kiem_tra_lan_2.md` | Chỉ chép nguyên bản từ nhánh `gd5-proposed-model` (commit `97efd9b`), không sửa nội dung; ngày 26/12 chuyển vào `report/bai_kiem_tra/` |
 
 **Yêu cầu chính của sinh viên:** sửa PR theo năm nhận xét của giảng viên (khôi phục thư mục mẫu; viết lại README; sửa `submission.json` và thân PR; chạy thật notebook; bổ sung tài liệu, PR-AUC và khoảng tin cậy 95%).
+
+### Bổ sung ngày 26/12/2026: bài kiểm tra lần 3
+
+Đề bài cho phép dùng AI nếu khai báo ở Phần F.
+
+| Hạng mục | Claude đã làm |
+|---|---|
+| `report/bai_kiem_tra/kiem_tra_lan_3.md`, `README.md`, `dmp.json` | Soạn toàn bộ bản nháp từ bằng chứng có trong repo; để trống và đánh dấu ⏳ những ô chưa có bằng chứng |
+| `src/so_sanh_tai_lap.py`, `src/kiem_tra_du_lieu.py`, `results/SHA256SUMS` | Viết mới |
+| Công cụ review, tái lập phần đánh giá | Chạy trên máy của Claude ngày 26/12/2026 |
+| Y văn | Đối chiếu lại 3 số liệu chọn ngẫu nhiên; tìm nguồn cho DOI của `li2021odir`; tìm bài arXiv 2611.39106 về nhãn của ODIR-5K |
+
+**Yêu cầu của sinh viên:** đọc đề bài kiểm tra lần 3, làm theo yêu cầu và đưa lên đúng nơi nộp.
 
 ## 3. Phần sinh viên thực hiện trong ngày 24/12/2026
 
