@@ -31,6 +31,7 @@ Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Số liệu sau khi
 - Thiết bị: nhiều loại máy, gồm Canon, Zeiss và Kowa, nên độ phân giải và màu sắc không đồng đều.
 - Nhãn dựa trên từ khóa chẩn đoán. Độ đồng thuận giữa người đọc: NI.
 - Thời gian thu thập và tiêu chí chọn bệnh nhân: NI.
+- Bản 6.392 dòng chỉ giữ **một** nhãn cho mỗi mắt. Một nghiên cứu kiểm tra lại từ khóa chẩn đoán (arXiv 2611.39106, Bảng 2) cho biết số mắt AMD là 266 trong bản này nhưng 278 theo từ khóa gốc; số mắt Normal là 2.873 và 2.955. Hai số 266 và 2.873 trùng với dữ liệu của đề tài, nên đề tài thừa hưởng việc mất nhãn này (bổ sung ngày 26/12/2026).
 
 ## 4. Xử lý trong đề tài
 
@@ -56,6 +57,6 @@ Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Số liệu sau khi
 | Câu hỏi | Trả lời |
 |---|---|
 | Định danh | Trang chính thức cho biết thông tin định danh bệnh nhân được loại bỏ; đề tài chỉ dùng mã số |
-| Giấy phép | NI. Nhóm cần đọc điều khoản tại trang nguồn đã dùng và ghi lại |
+| Giấy phép | NI. Trang GitHub chính thức không nêu giấy phép (đọc ngày 26/12/2026). Giấy phép ghi trên bản Hugging Face sẽ được `src/kiem_tra_du_lieu.py` lưu lại |
 | Ảnh trong repo | Không commit bộ dữ liệu. Notebook, hình Grad-CAM và `sample_images.png` có một số ít ảnh minh họa đã ẩn danh |
-| Phiên bản, checksum | NI. Bản trên Hugging Face và Kaggle có thể thay đổi theo thời gian |
+| Phiên bản, checksum | Lần chạy 24/12/2026 không lưu. `src/kiem_tra_du_lieu.py` ghi revision và SHA-256 của file Parquet; cần chạy trên máy có mạng |

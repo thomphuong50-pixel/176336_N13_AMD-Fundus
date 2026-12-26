@@ -32,8 +32,7 @@ python scripts/review_project.py submissions/amd_nhom13 --online
 | `hsu2026deep` | 10.1016/j.jfma.2024.12.008 | Thư viện BVB |
 | `luo2026performance` | 10.3390/diagnostics16040633 | MDPI |
 | `mathieu2024deepalienornet` | 10.1111/aos.16660 | Khớp tên bài, tạp chí, số trang; DOI lấy từ slide của nhóm, **chưa thấy hiển thị ở nguồn đối chiếu** |
-
-`li2021odir` được đối chiếu theo mã arXiv 2102.07978; chưa ghi DOI của bản Springer vì chưa xác minh.
+| `li2021odir` | 10.1007/978-3-030-71058-3_11 | researchr.org (bản Springer LNCS 12614, tr. 177–193), arXiv 2102.07978; bổ sung ngày 26/12/2026 |
 
 ## Thay đổi so với báo cáo v2
 

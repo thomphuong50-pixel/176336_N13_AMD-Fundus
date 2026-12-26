@@ -68,14 +68,16 @@ amd_nhom13/
 ├── references.bib                Tài liệu tham khảo kèm DOI
 ├── src/
 │   ├── AMD_ODIR5K_ResNet18_CBAM_FocalLoss_Thuc_nghiem.ipynb   Notebook đã chạy, kèm output
-│   └── ve_hinh_bao_cao.py        Vẽ hình cho báo cáo và slide từ results/
+│   ├── ve_hinh_bao_cao.py        Vẽ hình cho báo cáo và slide từ results/
+│   ├── so_sanh_tai_lap.py        Kiểm tra checksum, phân tập, tính lại độ đo; so với lần chạy lại
+│   └── kiem_tra_du_lieu.py       Phiên bản, checksum, giá trị thiếu, tuổi, giới, EXIF, ảnh trùng
 ├── results/                      File kết quả của lần chạy ngày 24/12/2026
 │   └── hinh_bao_cao/
 ├── report/
 │   ├── 176336_Report_N13_20233811_v3.docx
 │   ├── ma_tran_y_van.md          Ma trận 14 công trình liên quan, kèm DOI và mức đọc
 │   ├── bao_cao_m1.md             Kế hoạch mốc M1
-│   └── kiem_tra_lan_2.md         Bài kiểm tra lần 2, nguyên bản nộp ngày 09/11/2026
+│   └── bai_kiem_tra/             Ba bài kiểm tra và kế hoạch quản lý dữ liệu (dmp.json)
 ├── slides/
 │   └── 176336_Slide_N13_20233811_v3.pptx
 └── docs/
@@ -101,6 +103,8 @@ bash run_all.sh
 ```
 
 Khi chạy bằng lệnh này, kết quả nằm trong `src/amd_odir5k_outputs/`.
+
+Kiểm tra kết quả đã nộp, không cần GPU: `python src/so_sanh_tai_lap.py`. So với lần chạy lại: thêm `--moi src/amd_odir5k_outputs`.
 
 Vẽ lại hình của báo cáo: `python src/ve_hinh_bao_cao.py`.
 
