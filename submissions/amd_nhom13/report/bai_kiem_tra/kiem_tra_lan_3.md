@@ -2,30 +2,33 @@
 
 - Fork: <https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus> · Nhánh: `gd6-evaluation-xai`
 - Thành viên và vai trò: MSSV 20233811 (nhóm một người, giữ mọi vai trò)
-- SHA nộp KT2: `97efd9be861c2b90f282b31a981adb4731f98b39` · Link KT1 trên Drive: ⏳ **CHỜ KT1**
+- SHA nộp KT2: `97efd9be861c2b90f282b31a981adb4731f98b39` · KT1: `kiem_tra_lan_1.pdf`, link trên Drive: ⏳ **CHỜ SV**
 
 Quy ước trong bài:
 
 - `NB:n` là dòng n của file `src/AMD_ODIR5K_ResNet18_CBAM_FocalLoss_Thuc_nghiem.ipynb` (mở dạng văn bản); "ô k, dòng n" đếm ô từ 1 như công cụ review của lớp. `results/`, `src/`, `docs/`, `report/` tính từ `submissions/amd_nhom13/`.
 - "Báo cáo v2" là `report/176336_Report_N13_20233811_v2.docx` tại commit `2a2d465` (bản ngày 19/12/2026). "Báo cáo v3" là bản hiện tại.
-- ⏳ là ô chưa đủ bằng chứng, chưa được coi là trả lời: **CHỜ KT1** (chưa có file KT1 trong repo), **CHỜ COLAB** (cần chạy lại trên GPU và tải bộ ảnh), **CHỜ SV** (sinh viên phải tự xác nhận).
+- ⏳ là ô chưa đủ bằng chứng, chưa được coi là trả lời: **CHỜ COLAB** (cần chạy lại trên GPU và tải bộ ảnh), **CHỜ SV** (sinh viên phải tự xác nhận).
 
 ## 0. Nối Bài kiểm tra 1 và 2
 
 ### 0.1. Truy vết cam kết
 
-KT2 của nhóm không theo mẫu A1–C3 của đề: không có bảng gap (A3), timeline (B4), PROBAST+AI (C3) và chưa có kết quả (B1). Các dòng dưới dẫn đúng mục thật có trong KT2; cam kết sớm nhất còn lưu trong repo là `report/bao_cao_m1.md` (20/10/2026, viết tắt M1).
+KT2 của nhóm không theo mẫu A1–C3 của đề: không có bảng gap (A3), timeline (B4), PROBAST+AI (C3) và chưa có kết quả (B1). Các dòng dưới dẫn đúng mục thật có trong KT2; ngoài KT1 và KT2 còn đối chiếu với `report/bao_cao_m1.md` (20/10/2026, viết tắt M1). Trang của KT1 tính theo `kiem_tra_lan_1.pdf`.
 
 | Cam kết | Nguồn | Nội dung đã cam kết | Hiện trạng | Bằng chứng |
 |---|---|---|---|---|
-| Bài toán (quần thể, X, Y) | KT1 Phần I: ⏳ **CHỜ KT1**; M1 mục 2; KT2 mục 1 | X: một ảnh đáy mắt màu. Y: 4 lớp (M1) hoặc 3 lớp bình thường, sớm/trung gian, muộn (KT2) | **Đổi.** Y còn 2 lớp AMD/Normal vì ODIR-5K không có nhãn giai đoạn. Quần thể: bệnh nhân từ nhiều cơ sở ở Trung Quốc, đã loại các bệnh mắt khác | `bao_cao_m1.md:12-13`, `kiem_tra_lan_2.md:14-19`, `NB:272` |
-| Metric chính + lý do FP/FN | KT1 Phần I: ⏳ **CHỜ KT1**; KT2 mục 4 | Ưu tiên Sensitivity của AMD, vì bỏ sót nguy hiểm hơn báo nhầm | **Giữ, chưa đạt mục đích.** Sensitivity 0,484 (baseline) và 0,355 (đề xuất). Thêm PR-AUC vì AMD chỉ chiếm 6,7% tập test | `kiem_tra_lan_2.md:51`, `results/test_metrics_ci95.csv:5,35` |
-| Gap G1: chia theo bệnh nhân chưa được nêu rõ | KT1 II.2: ⏳ **CHỜ KT1**; KT2 không có A3; `report/ma_tran_y_van.md:27` | Chia theo bệnh nhân, có kiểm tra | **Đã giải quyết** | `NB:794-795`, `NB:800-802`, `results/split_assignments.csv` |
+| Bài toán (quần thể, X, Y) | KT1 câu 1.1 (tr. 1); M1 mục 2; KT2 mục 1 | Quần thể: người cao tuổi có nguy cơ AMD. X: ảnh đáy mắt. Y: 2 lớp, có và không mắc AMD; phân loại nhị phân có giám sát | **X, Y giữ đúng KT1.** M1 và KT2 từng đổi sang 4 lớp rồi 3 lớp, nay quay lại 2 lớp vì ODIR-5K không có nhãn giai đoạn. **Quần thể lệch:** nhóm không lọc theo tuổi, và lớp "không mắc AMD" chỉ gồm mắt Normal, không gồm mắt có bệnh khác | `kiem_tra_lan_1.pdf` tr. 1; `bao_cao_m1.md:12-13`; `kiem_tra_lan_2.md:14-19`; `NB:272` |
+| Metric chính + lý do FP/FN | KT1 câu 1.2 (tr. 1–2); KT2 mục 4 | Sensitivity là độ đo ưu tiên chính, vì FN làm chậm chẩn đoán, gây mất thị lực không hồi phục, còn FP chỉ gây lo lắng và tốn chi phí kiểm tra thêm | **Giữ, nhưng kết quả chưa đáp ứng.** Sensitivity 0,484 (baseline) và 0,355 (đề xuất). Epoch được chọn theo Macro-F1, chưa theo Sensitivity. Thêm PR-AUC vì AMD chỉ chiếm 6,7% tập test | `kiem_tra_lan_2.md:51`, `results/test_metrics_ci95.csv:5,35`, `NB:1027` |
+| Gap G1 = Khoảng trống 1 của KT1: chia theo ảnh thay vì theo bệnh nhân | KT1 câu 2.2 (tr. 3); `report/ma_tran_y_van.md:27`; KT2 không có A3 | Chia theo bệnh nhân. KT1 yêu cầu xác nhận gap bằng bài báo cụ thể | **Đã giải quyết trong thiết kế.** Gap được xác nhận ở hai bài [3], [8]: không nêu có chia theo bệnh nhân hay không | `NB:794-795`, `NB:800-802`, `results/split_assignments.csv` |
 | Gap G2: tập đánh giá bị cân bằng nhân tạo | `ma_tran_y_van.md:28` | Đánh giá trên phân bố thật, có PR-AUC | **Đã giải quyết một phần:** giữ tỉ lệ AMD của dữ liệu, nhưng đã loại bệnh khác nên chưa phải phân bố sàng lọc thật | `results/split_summary.csv` |
 | Gap G3: lợi ích của khối chú ý chưa chắc chắn | `ma_tran_y_van.md:29` | Ablation 4 cấu hình × 3 seed | **Đã thử, chưa kết luận được:** độ lệch giữa các seed lớn | `results/ablation_mean_std.csv` |
-| Gap G4: ít kiểm định ngoài | `ma_tran_y_van.md:30`; KT2 mục 6 | Kiểm định ngoài | **Chưa làm** | Không có kết quả nào ngoài ODIR-5K |
-| Baseline | KT1 II.2: ⏳ **CHỜ KT1**; M1 mục 4 (ResNet-18); KT2 mục 3 (ResNet50) | ResNet-18, sau đó KT2 ghi ResNet50 | **Đã chạy ResNet-18,** 3 seed. ResNet50 không chạy | `results/test_metrics_all_seeds.csv:2-4` |
-| Cách chia tập / leakage | KT1 Phần IV: ⏳ **CHỜ KT1**; KT2 mục 2 | Theo bệnh nhân; tỉ lệ trong KT2 còn để trống ("TỈ LỆ") | **Đã làm:** 70/15/15 theo `patient_id`, 1.389/298/298 bệnh nhân. Chưa kiểm tra ảnh trùng giữa hai mã bệnh nhân | `NB:794-803`; ⏳ **CHỜ COLAB** `src/kiem_tra_du_lieu.py` |
+| Gap G4 = Khoảng trống 2 của KT1: khác bộ dữ liệu, khác cách chia nên khó so sánh; chưa chứng minh tổng quát hóa trên dữ liệu độc lập | KT1 câu 2.2 (tr. 3); `ma_tran_y_van.md:30`; KT2 mục 6 | Kiểm định trên dữ liệu độc lập | **Chưa giải quyết.** Chỉ mới nêu rõ các điểm không so sánh được (B5) | Không có kết quả nào ngoài ODIR-5K |
+| Baseline | KT1 câu 2.2 (tr. 3); M1 mục 4; KT2 mục 3 | KT1: ResNet-50 và EfficientNet-B0. M1: ResNet-18. KT2: ResNet50 | **Lệch cam kết.** Chỉ chạy ResNet-18 (3 seed). ResNet-50 và EfficientNet-B0 chưa chạy | `results/test_metrics_all_seeds.csv:2-4` |
+| Cách chia tập / leakage | KT1 câu 4.2 (tr. 7–8); KT2 mục 2 | Chia theo mã bệnh nhân, có 3 lệnh assert, chỉ fit trên train, test chỉ dùng cuối cùng; có thể dùng Stratified Group Fold | **Đã làm:** 70/15/15 theo `patient_id` (1.389/298/298 bệnh nhân), đủ 3 assert của KT1 và thêm một assert tổng số ảnh. Dùng `GroupShuffleSplit`, không phân tầng nên tỉ lệ AMD các tập lệch nhau: 8,7%, 9,4%, 6,7% | `NB:794-803`, `results/split_summary.csv` |
+| Tiền xử lý | KT1 câu 4.1 (tr. 6–7) | Resize, chuẩn hóa pixel, CLAHE, cắt viền đen và căn giữa, tăng cường dữ liệu | **Làm 3/5:** có resize, chuẩn hóa, tăng cường. Không dùng CLAHE, không cắt viền đen | `NB:532`, `NB:841-848` |
+| EDA về tuổi, giới, chất lượng ảnh | KT1 câu 3.1 (tr. 4–5) | Thống kê tuổi, giới; so hiệu suất giữa các nhóm tuổi, giới; tỉ lệ ảnh mờ; histogram độ sáng | **Chưa làm,** mới có phân bố nhãn ở cấp ảnh và cấp bệnh nhân. Tuổi, giới, kích thước ảnh: ⏳ **CHỜ COLAB** | Notebook ô 7; `src/kiem_tra_du_lieu.py` |
+| Ảnh trùng hoặc gần trùng | KT1 câu 3.2 (tr. 6) | Nêu là nguồn rò rỉ dữ liệu | **Chưa kiểm tra:** ⏳ **CHỜ COLAB** | `src/kiem_tra_du_lieu.py` |
 | Giảm nguy cơ 1: chỉ báo cáo cuối trên test | KT2 mục 4 (KT2 không có C3) | Không dùng test để chỉnh tham số | **Đã làm:** checkpoint chọn theo Macro-F1 trên validation, ngưỡng cố định 0,5 | `NB:1027`, `NB:103` |
 | Giảm nguy cơ 2: hiệu chỉnh xác suất | KT2 mục 7 | Calibration | **Một phần:** có đường hiệu chuẩn và Brier, chưa hiệu chỉnh lại | `results/roc_pr_calibration.png`, `test_metrics_ci95.csv:11,41` |
 | Giảm nguy cơ 3: bác sĩ xem ca khó | KT2 mục 7 | Mời bác sĩ xem | **Chưa làm** | Báo cáo v3, mục 8.4 |
@@ -38,15 +41,18 @@ KT2 của nhóm không theo mẫu A1–C3 của đề: không có bảng gap (A3
 | 1 | Dữ liệu: AREDS → ODIR-5K | KT2 mục 2; M1 mục 3 | AREDS phải xin quyền truy cập (README ngày 20/10); ODIR-5K tải được công khai | `git show 87a9699:submissions/amd_nhom13/README.md`; `results/run_config.json` |
 | 2 | **Đính chính:** "30.000–40.000 ảnh mỗi lớp" không có nguồn. Số thật: 266 ảnh AMD, 2.873 ảnh Normal | KT2 mục 2, dòng 25 | Viết khi chưa có dữ liệu | `kiem_tra_lan_2.md:25`; `split_summary.csv` |
 | 3 | **Đính chính:** ba chỗ còn để mẫu chưa điền: tỉ lệ chia, kích thước ảnh, learning rate. Giá trị thật: 70/15/15, 224×224, 1e-4 | KT2 dòng 26, 35, 43 | Sót khi nộp | `NB:93-104`, `run_config.json` |
-| 4 | 3 lớp → 2 lớp | KT2 mục 1 | Không có nhãn giai đoạn trong ODIR-5K | `docs/datasheet_odir5k.md`, mục 2 |
-| 5 | ResNet50 → ResNet-18; đề xuất thêm CBAM và Focal Loss | KT2 mục 3 | Quay lại baseline của M1, cũng là baseline hồ sơ đề tài yêu cầu (`rubric/topics/amd.json`) | `NB` ô 13 (mục 5 của notebook) |
+| 4 | KT1: 2 lớp → M1: 4 lớp → KT2: 3 lớp → hiện nay: 2 lớp | KT1 câu 1.1; M1 mục 2; KT2 mục 1 | Không có nhãn giai đoạn trong ODIR-5K nên quay lại đúng KT1 | `docs/datasheet_odir5k.md`, mục 2 |
+| 5 | ResNet-50, EfficientNet-B0 → ResNet-18; đề xuất thêm CBAM và Focal Loss | KT1 câu 2.2; KT2 mục 3 | Theo baseline của M1, cũng là baseline hồ sơ đề tài yêu cầu (`rubric/topics/amd.json`). Hệ quả: chỉ còn một baseline thay vì hai | `NB` ô 13 (mục 5 của notebook) |
 | 6 | Cross-entropy có trọng số lớp → lấy mẫu có trọng số; Adam → AdamW | KT2 mục 3 | Cân bằng lớp ngay khi lấy batch; dùng cả hai cách sẽ bù mất cân bằng hai lần | `NB:867`; có từ bản notebook `d7a2445` |
-| 7 | Không dùng cắt viền đen, CLAHE, ROI hoàng điểm. Sơ đồ quy trình ở báo cáo v3 (mục 4.1) vẫn vẽ bước ROI, trong khi thí nghiệm dùng toàn ảnh | KT2 mục 3 | Giữ pipeline đơn giản; sơ đồ cần sửa trước Final | `NB:841-848`; báo cáo v3, mục 4.3 |
+| 7 | Không dùng cắt viền đen, CLAHE, ROI hoàng điểm. Sơ đồ quy trình ở báo cáo v3 (mục 4.1) vẫn vẽ bước ROI, trong khi thí nghiệm dùng toàn ảnh | KT1 câu 4.1; KT2 mục 3 | Giữ pipeline đơn giản; sơ đồ cần sửa trước Final | `NB:841-848`; báo cáo v3, mục 4.3 |
 | 8 | Bỏ bộ 558 ảnh cân bằng 1:1 của báo cáo v2, dùng 3.139 ảnh | Báo cáo v2, Bảng 3.2 | Cân bằng cả tập test làm sai lệch đánh giá (xem D5) | commit `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) |
 | 9 | **Đính chính:** kết quả baseline trong báo cáo v2 (85 ảnh, Sensitivity 0,875, ROC-AUC 0,917, "chạy ngày 24/10/2026") không có notebook có output, log hay CSV trong repo, nên coi như không truy được và đã bỏ. Bảng 7.3 của v2 là số **dự kiến**, cũng đã bỏ | Báo cáo v2, Bảng 6.2, 7.3, 7.4 | Quy tắc "số không truy được coi như không có" | Notebook tại `1f5f8f6` không có output; thay bằng `results/` ở [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1) |
 | 10 | KT2 (09/11) ghi "chưa chạy thực nghiệm", còn phụ lục báo cáo v2 ghi đã chạy ngày 24/10. Hai câu mâu thuẫn | KT2 dòng 54-55 | ⏳ **CHỜ SV** giải thích | `kiem_tra_lan_2.md:54-55` |
 | 11 | Tài liệu [1] của v2 không tìm thấy, thay bằng Yoo và cs. 2019; sửa mô tả bài Fathee (ảnh chụp mạch huỳnh quang) | Báo cáo v2, Bảng 2.1 | Kiểm tra lại trích dẫn | `docs/xac_minh_trich_dan.md`, commit `3ccbcfc`, `bffde7e` |
-| 12 | Thay đổi so với KT1 | KT1 | ⏳ **CHỜ KT1** | — |
+| 12 | **Đính chính KT1:** câu 4.2 viết `parent_id` trong phần nguyên tắc và dòng `print`; tên đúng là `patient_id` như trong đoạn mã assert | KT1 câu 4.2 (tr. 7–8) | Lỗi gõ | `kiem_tra_lan_1.pdf`; `NB:800-802` |
+| 13 | **Đính chính KT1:** câu 2.1 mới nêu tiêu chí và 8 trường của ma trận, chưa có ma trận với bài báo cụ thể. Ma trận 14 bài làm sau, ngày 24/12 | KT1 câu 2.1 (tr. 2–3) | KT1 nêu cách làm, chưa điền bài báo | `report/ma_tran_y_van.md`, commit `bffde7e` |
+| 14 | Ba bài trong ma trận nằm ngoài tiêu chí năm 2020–2026: Grassmann 2018, Peng 2019, Yoo 2019 | KT1 câu 2.1 (tr. 2) | Giữ hai bài đầu vì là công trình nền trên AREDS; bài thứ ba thay cho tài liệu [1] sai của báo cáo v2. Còn 11 bài đúng tiêu chí năm. Hạng SJR của từng bài chưa kiểm tra | `ma_tran_y_van.md` |
+| 15 | Lấy mẫu có trọng số thay cho SMOTE | KT1 câu 4.2 (tr. 8) | SMOTE nội suy giữa các vector đặc trưng, không hợp với ảnh thô | `NB:867` |
 
 ## A. Pipeline end-to-end và tái lập
 
@@ -190,7 +196,7 @@ Người xử lý mọi mục: 20233811, có Claude hỗ trợ.
 | Mã check | Vì sao sai | Thực tế |
 |---|---|---|
 | `T.MACULA_ROI` ✅ | Bắt chữ "MACULA" trong chuỗi nhãn `AGE RELATED MACULAR DEGENERATION` (`NB:272`, thân hàm), không phải code cắt ảnh | **Chưa cắt ROI hoàng điểm** |
-| `M2.BASELINE` ✅ (≥ 2 baseline) | Đếm cả `ChannelAttention`, `FocalLoss`… là "mô hình" | Chỉ có **một** baseline là ResNet-18 |
+| `M2.BASELINE` ✅ (≥ 2 baseline) | Đếm cả `ChannelAttention`, `FocalLoss`… là "mô hình" | Chỉ có **một** baseline là ResNet-18; KT1 cam kết hai |
 | `M2.LEAK_RESAMPLE` ➖ ("không dùng oversampling") | Không nhận ra `WeightedRandomSampler` | Có oversampling, chỉ trên train (`NB:867`) |
 | `M4.METRICS` ✅ ("multiclass; Dice, Kappa") | Hồ sơ đề tài gốc là đa lớp; Dice và Kappa lấy từ bảng y văn | Bài toán nhị phân; không tính Dice hay Kappa |
 
@@ -224,7 +230,7 @@ Review thật duy nhất là của giảng viên ở PR nộp bài. PR này nằ
 
 ### B5. Review lại y văn
 
-- **Bài thêm / bỏ giữa KT1 và KT2:** ⏳ **CHỜ KT1**. KT2 không có ma trận y văn. Báo cáo v2 có 5 bài trong bảng; bản hiện tại có 14 bài: giữ 4, thay 1 (tài liệu [1]), thêm 9.
+- **Bài thêm / bỏ giữa KT1 và KT2:** không so được từng bài, vì KT1 chỉ nêu 8 trường và tiêu chí chọn, KT2 không có ma trận. Đối chiếu 8 trường của KT1 với ma trận hiện tại: có đủ tên bài, năm, dữ liệu, mô hình, độ đo và kết quả, hạn chế; **thiếu cột cách chia dữ liệu (Data Split Protocol)**, hiện chỉ nhắc tới ở G1. Báo cáo v2 có 5 bài trong bảng; bản hiện tại có 14 bài: giữ 4, thay 1 (tài liệu [1]), thêm 9.
 
 | # bài | Số liệu trong ma trận | Vị trí trong bài gốc | Khớp? |
 |---|---|---|---|
@@ -288,10 +294,10 @@ KT2 không có timeline, người phụ trách hay ngày dự kiến, nên **kh�
 
 | Vai trò CRediT | MSSV/alias | Sản phẩm chính | Bằng chứng | Khác KT1? |
 |---|---|---|---|---|
-| Conceptualization, Methodology | 20233811 | Chọn đề tài, thiết kế ResNet-18 + CBAM + Focal Loss, chia theo bệnh nhân | `87a9699`; notebook bản đầu ở `d7a2445` | ⏳ **CHỜ KT1** |
-| Software, Investigation | 20233811; Claude viết lại notebook | Notebook, lần chạy Colab 24/12 | `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1), `run_config.json` | ⏳ |
-| Data curation, Validation | 20233811; Claude viết script | Phân tập, datasheet, kiểm tra tái lập | `split_assignments.csv`, `docs/datasheet_odir5k.md`, `6b831e2` | ⏳ |
-| Writing, Visualization | 20233811; Claude viết và cập nhật bản v3 | Báo cáo, slide | `d7a2445` (bản v2), `a890229` (bản v3) | ⏳ |
+| Conceptualization, Methodology | 20233811 | Chọn đề tài, thiết kế ResNet-18 + CBAM + Focal Loss, chia theo bệnh nhân | `87a9699`; notebook bản đầu ở `d7a2445` | KT1 không có bảng đóng góp |
+| Software, Investigation | 20233811; Claude viết lại notebook | Notebook, lần chạy Colab 24/12 | `3ccbcfc`, [b1079dd](https://github.com/thomphuong50-pixel/176336_N13_AMD-Fundus/commit/b1079dded370d19395a5f5f8666b740dbcdd0ca1), `run_config.json` | Như trên |
+| Data curation, Validation | 20233811; Claude viết script | Phân tập, datasheet, kiểm tra tái lập | `split_assignments.csv`, `docs/datasheet_odir5k.md`, `6b831e2` | Như trên |
+| Writing, Visualization | 20233811; Claude viết và cập nhật bản v3 | Báo cáo, slide | `d7a2445` (bản v2), `a890229` (bản v3) | Như trên |
 
 Nhóm một người nên không có chuyển vai trò giữa các thành viên. Công cụ AI không phải tác giả; phạm vi hỗ trợ ghi ở mục F.
 
@@ -370,7 +376,7 @@ Hai quyết định cuối do Claude đề xuất khi sửa bài theo nhận xé
 
 | Vai trò | Tài liệu của nhóm |
 |---|---|
-| Protocol (làm gì, vì sao) | `report/bao_cao_m1.md`; báo cáo v3 mục 7.3 (thiết kế thực nghiệm). KT1: ⏳ **CHỜ KT1** |
+| Protocol (làm gì, vì sao) | `report/bao_cao_m1.md`; báo cáo v3 mục 7.3 (thiết kế thực nghiệm); `kiem_tra_lan_1.pdf` Phần I và IV |
 | DMP (quản lý dữ liệu thế nào) | Mục D2 và `report/bai_kiem_tra/dmp.json` |
 | CRF / bảng biến | Không có CRF vì không thu thập mới. Vai trò tương đương: bảng dưới đây và `results/split_assignments.csv`, mỗi dòng là một mắt tại một lần chụp |
 
@@ -404,7 +410,7 @@ flowchart TD
 ```
 
 - 154 + 1.852 = 2.006, nhiều hơn 1.985 đúng 21 người: họ có một mắt AMD và một mắt Normal (output notebook ô 7).
-- **So với KT1 (EDA):** ⏳ **CHỜ KT1**. **So với KT2 B1:** KT2 chưa có cỡ mẫu thật (đính chính số 2 ở 0.2).
+- **So với KT1 (EDA):** KT1 Phần III chỉ nêu các thống kê cần làm, không có con số nào, nên không có số để đối chiếu. Bảng trên là lần đầu nhóm có đủ số ở cả hai cấp độ ảnh và bệnh nhân mà KT1 câu 3.2 yêu cầu. **So với KT2 B1:** KT2 chưa có cỡ mẫu thật (đính chính số 2 ở 0.2).
 - **So với báo cáo v2:** 558 ảnh (279 AMD + 279 Normal) thành 3.139 ảnh, vì không còn giảm mẫu Normal. Số AMD là 279 ở v2 và 266 hiện nay. Cách giải thích hợp lý nhất: v2 gán nhãn theo từ khóa chẩn đoán, còn bản hiện tại dùng cột một nhãn. Nghiên cứu [arXiv 2611.39106](https://arxiv.org/pdf/2611.39106) (Bảng 2) cũng thấy 266 so với 278 giữa hai cách trên cùng bộ dữ liệu. Nhóm chưa chứng minh được vì mã của v2 không có trong repo.
 - **Phiên bản + checksum:** KT2 không ghi. Dữ liệu thô: ⏳ **CHỜ COLAB**. Danh sách phân tập: SHA-256 `1a56c1ac6af0bc83e9e8d5172aff95ff19560965ebde545361eb17cb5ed453bf`.
 
@@ -429,15 +435,15 @@ flowchart TD
 
 ### E1. Chuỗi lập luận
 
-Câu hỏi nguyên văn của KT1: ⏳ **CHỜ KT1**. Bảng dưới dùng câu hỏi trong KT2 mục 1 và 4.
+KT1 (câu 1.1, 1.2) đặt bài toán: sàng lọc và hỗ trợ phát hiện AMD ở người cao tuổi qua ảnh đáy mắt, với Sensitivity là độ đo chính.
 
 | Câu hỏi | Gap | Phương pháp | Kết quả (95% CI) | Hạn chế |
 |---|---|---|---|---|
-| Từ một ảnh đáy mắt, mô hình có phát hiện được AMD để hỗ trợ sàng lọc, ưu tiên không bỏ sót? | G1, G2 | Chia theo bệnh nhân, giữ phân bố lớp, ResNet-18 | Sensitivity 0,484 (0,250–0,730); Specificity 0,988 (0,978–0,998); PR-AUC 0,587 (0,340–0,790) | Test chỉ có 16 bệnh nhân AMD; ngưỡng 0,5 |
-| CBAM và Focal Loss có giúp tốt hơn baseline? | G3 | Ablation 4 cấu hình × 3 seed; bootstrap ghép cặp | Chênh lệch Sensitivity −0,129 (−0,308 đến 0,033); PR-AUC +0,023 (−0,105 đến 0,158) | Mọi khoảng tin cậy đều chứa 0 |
-| Mô hình có dùng được ở nơi khác? | G4 | Chưa làm | Không có | Một nguồn dữ liệu, chưa kiểm định ngoài |
+| Từ một ảnh đáy mắt, mô hình có phát hiện được AMD để hỗ trợ sàng lọc, ưu tiên không bỏ sót? (KT1) | G1, G2 | Chia theo bệnh nhân, giữ phân bố lớp, ResNet-18 | Sensitivity 0,484 (0,250–0,730); Specificity 0,988 (0,978–0,998); PR-AUC 0,587 (0,340–0,790) | Test chỉ có 16 bệnh nhân AMD; ngưỡng 0,5 |
+| CBAM và Focal Loss có giúp tốt hơn baseline? (thêm sau KT1) | G3 | Ablation 4 cấu hình × 3 seed; bootstrap ghép cặp | Chênh lệch Sensitivity −0,129 (−0,308 đến 0,033); PR-AUC +0,023 (−0,105 đến 0,158) | Mọi khoảng tin cậy đều chứa 0 |
+| Mô hình có tổng quát trên dữ liệu độc lập? (Khoảng trống 2 của KT1) | G4 | Chưa làm | Không có | Một nguồn dữ liệu, chưa kiểm định ngoài |
 
-- **Kết quả có trả lời câu hỏi lâm sàng không:** trả lời được một phần, và câu trả lời là **chưa đủ để sàng lọc**. Mô hình xếp hạng ảnh khá tốt (ROC-AUC 0,884 và 0,908) nhưng ở ngưỡng 0,5 bỏ sót 16/31 và 20/31 ảnh AMD, trái với ưu tiên đã đặt ra. Chưa có bằng chứng mô hình đề xuất tốt hơn baseline.
+- **Kết quả có trả lời câu hỏi lâm sàng ở KT1 không:** trả lời được một phần, và câu trả lời là **chưa đủ để sàng lọc**. Mô hình xếp hạng ảnh khá tốt (ROC-AUC 0,884 và 0,908) nhưng ở ngưỡng 0,5 bỏ sót 16/31 và 20/31 ảnh AMD, trái với ưu tiên ở KT1 là giảm FN. Chưa có bằng chứng mô hình đề xuất tốt hơn baseline.
 
 ### E2. PROBAST+AI lần 2
 

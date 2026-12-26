@@ -33,8 +33,9 @@ Theo sinh viên, giảng viên đã đồng ý cho dùng Claude để sửa thư
 
 | Hạng mục | Claude đã làm |
 |---|---|
-| `report/bai_kiem_tra/kiem_tra_lan_3.md`, `README.md`, `dmp.json` | Soạn toàn bộ bản nháp từ bằng chứng có trong repo; để trống và đánh dấu ⏳ những ô chưa có bằng chứng |
+| `report/bai_kiem_tra/kiem_tra_lan_3.md`, `README.md`, `dmp.json` | Soạn toàn bộ bản nháp từ bằng chứng có trong repo và file bài kiểm tra 1 do sinh viên gửi; để trống và đánh dấu ⏳ những ô chưa có bằng chứng |
 | `src/so_sanh_tai_lap.py`, `src/kiem_tra_du_lieu.py`, `results/SHA256SUMS` | Viết mới |
+| `report/bai_kiem_tra/kiem_tra_lan_1.pdf` | Che họ tên và xuất PDF, không sửa nội dung khác |
 | Công cụ review, tái lập phần đánh giá | Chạy trên máy của Claude ngày 26/12/2026 |
 | Y văn | Đối chiếu lại 3 số liệu chọn ngẫu nhiên; tìm nguồn cho DOI của `li2021odir`; tìm bài arXiv 2611.39106 về nhãn của ODIR-5K |
 
